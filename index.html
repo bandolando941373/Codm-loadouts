@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODM Ultimate Armory</title>
+    <link rel="manifest" href="data:application/manifest+json,{'name':'CODM Armory','short_name':'CODM','start_url':'.','display':'standalone','background_color':'#000','theme_color':'#f39c12'}">
+    <style>
+        :root { --accent: #f39c12; --bg: #0d0d0d; --card: #1a1a1a; --text: #e0e0e0; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; display: flex; justify-content: center; }
+        .app-container { width: 100%; max-width: 450px; background: var(--card); padding: 20px; border-radius: 20px; border: 1px solid #333; box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
+        h1 { text-align: center; font-size: 1.1rem; color: var(--accent); letter-spacing: 2px; margin-top: 0; }
+        
+        .weapon-preview {
+            width: 100%; height: 160px; background: radial-gradient(circle, #222 0%, #000 100%);
+            border-radius: 15px; display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px; border: 1px solid #333; position: relative;
+        }
+        #weapon-img { max-width: 85%; filter: drop-shadow(0 0 10px rgba(243, 156, 18, 0.4)); transition: 0.3s; }
+        .meta-badge { position: absolute; top: 10px; right: 10px; background: var(--accent); color: #000; font-size: 0.6rem; font-weight: 900; padding: 2px 6px; border-radius: 4px; display: none; }
+
+        label { display: block; margin: 12px 0 5px; font-size: 0.7rem; color: #888; text-transform: uppercase; font-weight: bold; }
+        select, button { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid #333; background: #222; color: #fff; font-size: 1rem; outline: none; }
+        button { background: var(--accent); color: #000; border: none; font-weight: 900; cursor: pointer; margin-top: 15px; text-transform: uppercase; }
+        
+        #build-output { margin-top: 20px; padding: 15px; background: #000; border-radius: 12px; display: none; border-top: 4px solid var(--accent); }
+        .att-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #222; font-size: 0.9rem; }
+        .slot-name { color: var(--accent); font-weight: bold; font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h1>CODM MASTER ARMORY</h1>
+    
+    <div class="weapon-preview">
+        <div id="meta-tag" class="meta-badge">META</div>
+        <img id="weapon-img" src="https://zilliongamer.com/uploads/codm/weapons/ar/m4-codm.png" alt="Weapon">
+    </div>
+
+    <label>Select Any Weapon</label>
+    <select id="weapon-select" onchange="checkMeta()">
+        <optgroup label="Assault Rifles">
+            <option value="XM4" data-meta="true">XM4 ★</option><option value="Type 19" data-meta="true">Type 19 ★</option>
+            <option value="BP50" data-meta="true">BP50 ★</option><option value="HVK-30" data-meta="true">HVK-30 ★</option>
+            <option value="Oden" data-meta="true">Oden ★</option><option value="Grau 5.56">Grau 5.56</option>
+            <option value="Krig 6">Krig 6</option><option value="M13">M13</option><option value="Kilo 141">Kilo 141</option>
+            <option value="DR-H">DR-H</option><option value="AK-47">AK-47</option><option value="M4">M4</option>
+            <option value="Man-O-War">Man-O-War</option><option value="ASM10">ASM10</option><option value="LK24">LK24</option>
+            <option value="KN-44">KN-44</option><option value="FFAR 1">FFAR 1</option><option value="M16">M16</option>
+            <option value="Peacekeeper MK2">Peacekeeper MK2</option><option value="FR .556">FR .556</option>
+            <option value="AS VAL">AS VAL</option><option value="CR-56 AMAX">CR-56 AMAX</option>
+            <option value="Swordfish">Swordfish</option><option value="CBR4">CBR4 (AR Build)</option>
+        </optgroup>
+        <optgroup label="SMGs">
+            <option value="USS9" data-meta="true">USS9 ★</option><option value="LC10" data-meta="true">LC10 ★</option>
+            <option value="Sturmwolf 45" data-meta="true">Sturmwolf 45 ★</option><option value="VMP" data-meta="true">VMP ★</option>
+            <option value="CX-9">CX-9</option><option value="Switchblade X9">Switchblade X9</option>
+            <option value="Fennec">Fennec</option><option value="QQ9">QQ9</option><option value="PP19 Bizon">PP19 Bizon</option>
+            <option value="ISO">ISO</option><option value="TEC-9">TEC-9</option><option value="PDW-57">PDW-57</option>
+            <option value="RUS-79U">RUS-79U</option><option value="MSMC">MSMC</option><option value="LAPA">LAPA</option>
+            <option value="MAC-10">MAC-10</option><option value="PPSH-41">PPSH-41</option>
+        </optgroup>
+        <optgroup label="Snipers / Marksman">
+            <option value="LW3-Tundra" data-meta="true">LW3-Tundra ★</option><option value="Type 63" data-meta="true">Type 63 ★</option>
+            <option value="DL Q33">DL Q33</option><option value="Locus">Locus</option><option value="SKS" data-meta="true">SKS ★</option>
+            <option value="XPR-50">XPR-50</option><option value="Rytec AMR">Rytec AMR</option><option value="HDR">HDR</option>
+            <option value="Kilo Bolt-Action">Kilo Bolt-Action</option><option value="MK2 Carbine">MK2 Carbine</option>
+        </optgroup>
+        <optgroup label="LMGs">
+            <option value="MG42" data-meta="true">MG42 ★</option><option value="Holger 26">Holger 26</option>
+            <option value="Chopper">Chopper</option><option value="Bruen MK9">Bruen MK9</option><option value="RPD">RPD</option>
+            <option value="S36">S36</option><option value="UL736">UL736</option>
+        </optgroup>
+        <optgroup label="Shotguns">
+            <option value="KRM-262">KRM-262</option><option value="HS0405">HS0405</option><option value="BY15">BY15</option>
+            <option value="JAK-12">JAK-12</option><option value="R9-0">R9-0</option><option value="Argus">Argus</option>
+        </optgroup>
+    </select>
+
+    <label>Playstyle</label>
+    <select id="style-select">
+        <option value="aggressive">Aggressive (Mobility/ADS)</option>
+        <option value="passive">Passive (Recoil/Range)</option>
+    </select>
+
+    <button onclick="generateBuild()">Equip Gunsmith</button>
+
+    <div id="build-output">
+        <h3 id="build-title" style="margin:0 0 10px 0; font-size: 1rem;"></h3>
+        <div id="attachments"></div>
+    </div>
+</div>
+
+<script>
+    const configs = {
+        aggressive: { barrel: "MIP Light Barrel (Short)", stock: "No Stock", laser: "OWC Laser - Tactical", underbarrel: "Striker Foregrip", rearGrip: "Stippled Grip Tape" },
+        passive: { muzzle: "Monolithic Suppressor", barrel: "OWC Marksman", optic: "Classic Red Dot", stock: "RTC Steady Stock", underbarrel: "Operator Foregrip" }
+    };
+
+    function checkMeta() {
+        const select = document.getElementById('weapon-select');
+        const isMeta = select.options[select.selectedIndex].getAttribute('data-meta');
+        document.getElementById('meta-tag').style.display = isMeta ? 'block' : 'none';
+        
+        // Visual feedback
+        const img = document.getElementById('weapon-img');
+        img.style.transform = "scale(1.1)";
+        setTimeout(() => img.style.transform = "scale(1)", 200);
+    }
+
+    function generateBuild() {
+        const weapon = document.getElementById('weapon-select').value;
+        const style = document.getElementById('style-select').value;
+        const loadout = configs[style];
+        
+        document.getElementById('build-title').innerText = weapon.toUpperCase() + " LOADOUT";
+        const container = document.getElementById('attachments');
+        container.innerHTML = '';
+
+        for (const [slot, part] of Object.entries(loadout)) {
+            container.innerHTML += `<div class="att-row"><span class="slot-name">${slot.toUpperCase()}</span><span>${part}</span></div>`;
+        }
+        document.getElementById('build-output').style.display = 'block';
+    }
+
+    window.onload = checkMeta;
+</script>
+</body>
+</html>
